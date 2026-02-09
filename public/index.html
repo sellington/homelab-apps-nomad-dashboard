@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOMAD // OBSERVABILITY</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Charting Lib -->
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <span class="icon">⬢</span>
+                <span class="text">NOMAD</span>
+            </div>
+            <ul class="menu">
+                <li class="active"><a href="#">Overview</a></li>
+                <li><a href="#">Logs</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header>
+                <h1>Cluster Overview</h1>
+                <div class="status-pill online">ONLINE</div>
+            </header>
+
+            <div class="grid-container" id="alloc-grid">
+                <!-- Cards injected via JS -->
+                <div class="card loading-card">
+                    <div class="loader"></div>
+                    <p>Connecting to Control Plane...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Detail Modal (Hidden by default) -->
+        <div id="detail-modal" class="modal hidden">
+            <div class="modal-content glass">
+                <header class="modal-header">
+                    <div class="modal-title-group">
+                        <h2 id="modal-title">Container Name</h2>
+                        <span id="modal-container-id" class="host-badge copy-id" title="Copy Container ID"
+                            style="display:none; margin-left:1rem; font-size: 0.8rem;"></span>
+                    </div>
+                    <button id="close-modal">×</button>
+                </header>
+                <div class="modal-body">
+                    <div class="metrics-row">
+                        <div class="metric-box">
+                            <h3>CPU</h3>
+                            <canvas id="cpu-chart"></canvas>
+                            <div class="big-value" id="cpu-value">0%</div>
+                        </div>
+                        <div class="metric-box">
+                            <h3>Memory</h3>
+                            <canvas id="mem-chart"></canvas>
+                            <div class="big-value" id="mem-value">0 MB</div>
+                        </div>
+                    </div>
+                    <div class="console-box">
+                        <div class="console-header">StdOut / StdErr</div>
+                        <div class="console-output" id="console-output">
+                            > Initializing log stream...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
